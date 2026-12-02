@@ -1,0 +1,31 @@
+[package]
+name = "nex_heal_rs"
+version = "0.2.0"
+edition = "2021"
+authors = ["The Trinity <inquiries@houseoflawpc.com>"]
+description = "SMT-Verified Self-Healing Schema & Tool Dispatch Engine for Autonomous AI Agents"
+license = "AGPL-3.0-or-later"
+
+[lib]
+name = "nex_heal_rs"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+pyo3 = { version = "0.22", features = ["abi3-py310"] }
+blake3 = "1.5"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+parking_lot = "0.12"
+reqwest = { version = "0.12", features = ["json", "blocking"] }
+thiserror = "1.0"
+
+[features]
+default = []
+extension-module = ["pyo3/extension-module"]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
